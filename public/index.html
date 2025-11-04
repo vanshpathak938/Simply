@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simply | Your Personal Analyst</title>
+    <!-- Link to the CSS file -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Link to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main>
+        <!-- ============================================= -->
+        <!-- PAGE 1: CODE LOGIN                            -->
+        <!-- ============================================= -->
+        <div class="page active" id="page1-login">
+            <div class="page-header">
+                <div class="logo">S</div>
+                <h1>Welcome to Simply</h1>
+                <p class="subtitle">Enter your invite code to get started.</p>
+            </div>
+            <div class="page-content">
+                <form id="login-form">
+                    <div class="form-error" id="login-error"></div>
+                    <div class="form-group">
+                        <label for="invite-code" class="form-label">Invite Code</label>
+                        <input type="text" id="invite-code" class="form-input" required placeholder="e.g. SIMPLY-TEST-123">
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">Your Business Email</label>
+                        <input type="email" id="email" class="form-input" required placeholder="you@company.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="name" class="form-label">Your Name / Business Name</label>
+                        <input type="text" id="name" class="form-input" required placeholder="Jane Doe / Acme Inc.">
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="login-submit-btn">Continue</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- PAGE 2: WELCOME & CONNECT                     -->
+        <!-- ============================================= -->
+        <div class="page" id="page2-welcome">
+            <div class="page-header">
+                <div class="logo">S</div>
+                <h1 id="welcome-header">Welcome!</h1>
+                <p class="subtitle">Let's generate your custom report.</p>
+            </div>
+            <div class="page-content">
+                <p class="form-label">Step 1: Connect your data</p>
+                <p class="step-desc">We'll need temporary, read-only access to your Google Analytics to perform the analysis. We do not store your data after the report is sent.</p>
+                
+                <button class="btn btn-primary" id="connect-ga">
+                    <svg aria-hidden="true" height="20" viewBox="0 0 20 20" width="20"><path d="M19.8 10.2c0-.7-.1-1.3-.2-1.9H10.2v3.6h5.4c-.2 1.2-.8 2.2-1.7 2.9v2.3h3c1.7-1.6 2.7-4 2.7-6.9z" fill="#4285F4"></path><path d="M10.2 20c2.6 0 4.8-.9 6.4-2.3l-3-2.3c-.9.6-2 .9-3.4.9-2.6 0-4.8-1.8-5.6-4.1H1.5v2.4C3.1 17.1 6.3 20 10.2 20z" fill="#34A853"></path><path d="M4.6 12.1c-.2-.6-.3-1.2-.3-1.8s.1-1.2.3-1.8V6.1H1.5C.6 8 .1 10 .1 12.1s.5 4.1 1.4 5.7l3.1-2.4z" fill="#FBBC05"></path><path d="M10.2 4.1c1.4 0 2.7.5 3.7 1.4l2.7-2.7C15 1.1 12.8 0 10.2 0 6.3 0 3.1 2.9 1.5 6.1l3.1 2.4c.8-2.3 3-4.1 5.6-4.1z" fill="#EA4335"></path></svg>
+                    <span>Connect Google Analytics</span>
+                </button>
+                
+                <div class="quiz-group">
+                    <p class="form-label">Step 2: What's your #1 priority?</p>
+                    <div class="quiz-option" data-quiz="1" data-value="traffic">Understanding where my traffic comes from</div>
+                    <div class="quiz-option" data-quiz="1" data-value="sales">Knowing what actions lead to sales</div>
+                    <div class="quiz-option" data-quiz="1" data-value="ads">Seeing if my ads are working</div>
+                </div>
+                
+                <button class="btn btn-primary" id="submit-quiz" style="display: none;">Generate My Report</button>
+            </div>
+        </div>
+
+        <!-- ============================================= -->
+        <!-- PAGE 3: THANK YOU & UPSELL                    -->
+        <!-- ============================================= -->
+        <div class="page" id="page3-thanks">
+            <div class="thank-you-header">
+                <div class="thank-you-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h1>You're all set!</h1>
+                <p class="subtitle">Our analysts are on the case.</p>
+            </div>
+            <div class="page-content" style="padding-top: 0;">
+                <p style="text-align: center;">We've received your details. Our AI analyst is now reviewing your data. We will send your personalized, in-depth report to <strong id="user-email-final">your-email@company.com</strong> within 24 hours.</p>
+
+                <div class="upsell-modal" id="upsell-modal">
+                    <div class="upsell-close" id="upsell-close-btn">&times;</div>
+                    <h2>Like this? Get reports daily.</h2>
+                    <p>Start a 15-day free trial of Simply Pro. Get 24/7 alerts, connect Shopify & Ads, and receive automated prescriptive advice.</p>
+                    <a href="https://buy.stripe.com/test_dRmfZietm5S1gtJ0jgbQY00" class="btn btn-primary" id="start-trial-btn">Start 15-Day Free Trial</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

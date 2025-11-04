@@ -1,0 +1,288 @@
+/* (This is the same as the previous 'style.css' file. No changes.) */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
+
+:root {
+    --primary-color: #0052FF; /* A strong, confident blue */
+    --primary-light: #f0f4ff;
+    --dark-color: #0F172A; /* A deep, professional navy/black */
+    --text-color: #334155;
+    --text-light: #64748B;
+    --bg-color: #F8FAFC;
+    --border-color: #E2E8F0;
+    --white: #FFFFFF;
+    --success: #10B981;
+    --error: #EF4444;
+}
+
+/* --- Global Styles & Animations --- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+main {
+    width: 100%;
+    max-width: 480px;
+    margin: 20px;
+}
+
+.page {
+    display: none; /* Hidden by default */
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-header {
+    text-align: center;
+    padding: 40px 32px 32px 32px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.page-content {
+    padding: 32px;
+}
+
+/* Simple SVG Logo for "Simply" */
+.logo {
+    width: 40px;
+    height: 40px;
+    background: var(--primary-color);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 16px auto;
+    color: var(--white);
+    font-weight: 800;
+    font-size: 24px;
+    line-height: 1;
+}
+
+h1 {
+    color: var(--dark-color);
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: var(--text-light);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: 'Manrope', sans-serif;
+    transition: all 0.2s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.1);
+}
+
+.form-error {
+    display: none; /* Hidden by default */
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 1px solid var(--error);
+    color: var(--error);
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    animation: fadeIn 0.3s;
+}
+
+.btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Manrope', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: #0045D1;
+}
+
+.btn:disabled {
+    background-color: #a0bbf5;
+    cursor: not-allowed;
+}
+
+/* --- Page 2: Welcome & Quiz --- */
+
+.welcome-name {
+    color: var(--primary-color);
+}
+
+.step-desc {
+    margin-bottom: 20px; 
+    font-size: 14px; 
+    color: var(--text-light);
+}
+
+.quiz-group {
+    margin-top: 24px;
+}
+
+.quiz-option {
+    display: block;
+    padding: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 15px;
+}
+
+.quiz-option:hover {
+    border-color: var(--primary-color);
+    background-color: var(--primary-light);
+}
+
+.quiz-option.selected {
+    border-color: var(--primary-color);
+    background-color: var(--primary-light);
+    box-shadow: 0 0 0 2px var(--primary-color);
+    font-weight: 600;
+}
+
+/* --- Page 3: Thank You & Upsell --- */
+
+.thank-you-header {
+    text-align: center;
+    padding: 40px 32px 32px 32px;
+}
+
+.thank-you-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--success);
+    border-radius: 50%;
+    margin: 0 auto 20px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: popIn 0.5s ease-out 0.2s backwards;
+}
+
+.thank-you-icon svg {
+    width: 32px;
+    height: 32px;
+    stroke: var(--white);
+    stroke-width: 4;
+}
+
+.upsell-modal {
+    background: var(--primary-light);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 32px;
+    animation: slideUp 0.6s ease-out 0.5s backwards;
+    position: relative;
+    border: 1px solid rgba(0, 82, 255, 0.2);
+}
+
+.upsell-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 24px;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.upsell-close:hover {
+    color: var(--dark-color);
+}
+
+.upsell-modal h2 {
+    color: var(--dark-color);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.upsell-modal p {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.upsell-modal .btn {
+    font-size: 14px;
+    padding: 14px;
+}
+
+/* --- Animations --- */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    80% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
